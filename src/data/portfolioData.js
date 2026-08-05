@@ -12,7 +12,7 @@ export const portfolioData = {
     profileImage: "/shanu_hero.jpg",
     formalImage: "/shanu_formal.jpg",
     resumeUrl: "/resume.pdf",
-    formspreeId: "" // Replace with your Formspree Form ID (e.g., "xqnqejyy")
+    formspreeId: "xzdnrnel" // Replace with your Formspree Form ID (e.g., "xqnqejyy")
   },
   bio: {
     heading: "Crafting High-Performance Web Applications and Modular Systems",
