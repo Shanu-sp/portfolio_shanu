@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { portfolioData } from '../data/portfolioData';
 import { Github, Linkedin, Mail, ArrowUpRight, Sparkles, MapPin, Code2 } from 'lucide-react';
 
 export default function Hero({ onOpenContact, onOpenResume }) {
+  const [isClicked, setIsClicked] = useState(false);
+
   return (
     <section id="hero" className="min-h-screen pt-28 pb-16 flex flex-col justify-center items-center relative overflow-hidden px-4">
       {/* Background ambient lighting */}
@@ -12,12 +14,17 @@ export default function Hero({ onOpenContact, onOpenResume }) {
         
         {/* Profile Avatar Frame with Laser Conic Glow */}
         <div className="relative mb-8 group">
-          <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-zinc-500 via-white to-zinc-600 opacity-50 group-hover:opacity-100 blur-md transition duration-700 group-hover:duration-200 animate-pulse"></div>
+          <div className={`absolute -inset-1 rounded-full bg-gradient-to-r from-zinc-500 via-white to-zinc-600 blur-md transition duration-700 group-hover:duration-200 animate-pulse ${
+            isClicked ? 'opacity-100 scale-[1.03]' : 'opacity-50 group-hover:opacity-100'
+          }`} />
           <div className="relative w-28 h-28 md:w-36 md:h-36 rounded-full overflow-hidden border-2 border-white/20 p-1 bg-zinc-950">
             <img 
               src={portfolioData.personalInfo.profileImage} 
               alt={portfolioData.personalInfo.name} 
-              className="w-full h-full object-cover rounded-full grayscale hover:grayscale-0 transition-all duration-500 transform group-hover:scale-105"
+              onClick={() => setIsClicked(!isClicked)}
+              className={`w-full h-full object-cover rounded-full cursor-pointer transition-all duration-500 transform ${
+                isClicked ? 'grayscale-0 scale-105 border-white/40' : 'grayscale hover:grayscale-0 group-hover:scale-105'
+              }`}
               onError={(e) => {
                 e.target.src = portfolioData.personalInfo.formalImage;
               }}
