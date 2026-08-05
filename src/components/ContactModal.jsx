@@ -5,6 +5,8 @@ import { portfolioData } from '../data/portfolioData';
 export default function ContactModal({ isOpen, onClose }) {
   const [copied, setCopied] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState(null);
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
 
   if (!isOpen) return null;
@@ -15,14 +17,48 @@ export default function ContactModal({ isOpen, onClose }) {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
-      setFormData({ name: '', email: '', message: '' });
-      onClose();
-    }, 2500);
+    setSubmitting(true);
+    setError(null);
+
+    const formspreeId = portfolioData.personalInfo.formspreeId;
+    if (!formspreeId) {
+      setError('Formspree Form ID is not configured in portfolioData.js.');
+      setSubmitting(false);
+      return;
+    }
+
+    try {
+      const response = await fetch(`https://formspree.io/f/${formspreeId}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+        }),
+      });
+
+      if (response.ok) {
+        setSubmitted(true);
+        setFormData({ name: '', email: '', message: '' });
+        setTimeout(() => {
+          setSubmitted(false);
+          onClose();
+        }, 3000);
+      } else {
+        const data = await response.json();
+        setError(data.errors?.[0]?.message || 'Failed to send message. Please try again.');
+      }
+    } catch (err) {
+      setError('An error occurred. Please check your internet connection.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -143,11 +179,18 @@ export default function ContactModal({ isOpen, onClose }) {
 
               <button
                 type="submit"
-                className="flex items-center justify-center gap-2 w-full py-3 rounded-xl text-xs font-semibold text-black bg-white hover:bg-zinc-200 transition-all shadow-lg mt-2"
+                disabled={submitting}
+                className="flex items-center justify-center gap-2 w-full py-3 rounded-xl text-xs font-semibold text-black bg-white hover:bg-zinc-200 transition-all shadow-lg mt-2 disabled:opacity-50"
               >
                 <Send className="w-4 h-4" />
-                Send Message
+                {submitting ? 'Transmitting Message...' : 'Send Message'}
               </button>
+
+              {error && (
+                <p className="text-red-400 text-xs font-mono text-center mt-2">
+                  {error}
+                </p>
+              )}
             </form>
           )}
 

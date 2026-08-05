@@ -11,7 +11,8 @@ export const portfolioData = {
     repoUrl: "https://github.com/Shanu-sp/portfolio_shanu",
     profileImage: "/shanu_hero.jpg",
     formalImage: "/shanu_formal.jpg",
-    resumeUrl: "/resume.pdf"
+    resumeUrl: "/resume.pdf",
+    formspreeId: "" // Replace with your Formspree Form ID (e.g., "xqnqejyy")
   },
   bio: {
     heading: "Crafting High-Performance Web Applications and Modular Systems",
