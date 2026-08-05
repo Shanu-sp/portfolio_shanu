@@ -1,54 +1,44 @@
 import React from 'react';
 import { portfolioData } from '../data/portfolioData';
-import { Github, Linkedin, Mail, ArrowUpRight, Sparkles, MapPin } from 'lucide-react';
+import { Github, Linkedin, Mail, ArrowUpRight, Sparkles, MapPin, Code2 } from 'lucide-react';
 
 export default function Hero({ onOpenContact, onOpenResume }) {
   return (
-    <section id="hero" className="min-h-screen flex flex-col lg:flex-row relative bg-black overflow-hidden">
+    <section id="hero" className="min-h-screen pt-28 pb-16 flex flex-col justify-center items-center relative overflow-hidden px-4">
       
-      {/* Background ambient lighting for left content */}
-      <div className="absolute top-1/4 left-1/4 w-[400px] h-[300px] bg-gradient-to-tr from-zinc-800/10 to-transparent rounded-full blur-[100px] pointer-events-none" />
+      {/* Background ambient lighting */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-gradient-to-tr from-zinc-800/20 via-white/5 to-transparent rounded-full blur-[120px] pointer-events-none" />
 
-      {/* Left Side: Content area (Full height on desktop, centered vertically) */}
-      <div className="w-full lg:w-1/2 min-h-screen flex flex-col justify-center items-center lg:items-start text-center lg:text-left px-6 sm:px-16 lg:pl-24 lg:pr-12 pt-28 pb-16 z-10 relative">
-        <div className="flex flex-col gap-6 max-w-xl w-full">
+      {/* Grid Container for Split Layout on Desktop */}
+      <div className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center z-10">
+        
+        {/* Left Side: Copy and Actions */}
+        <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left gap-6">
           
-          {/* Mobile Profile Image (Visible on mobile only, placed above text) */}
-          <div className="lg:hidden w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden border-2 border-white/10 p-1 bg-zinc-950 shadow-xl mb-2 self-center shrink-0">
-            <img 
-              src={portfolioData.personalInfo.profileImage} 
-              alt={portfolioData.personalInfo.name} 
-              className="w-full h-full object-cover rounded-full grayscale"
-              onError={(e) => {
-                e.target.src = portfolioData.personalInfo.formalImage;
-              }}
-            />
-          </div>
-
           {/* Status Pill */}
-          <div className="self-center lg:self-start inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900/80 border border-white/10 text-xs font-mono text-zinc-300">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900/80 border border-white/10 text-xs font-mono text-zinc-300">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
             <MapPin className="w-3.5 h-3.5 text-zinc-400" />
             <span>{portfolioData.personalInfo.location}</span>
           </div>
 
           {/* Headline */}
-          <h1 className="text-4xl sm:text-6xl font-light tracking-tight text-white leading-[1.1]">
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-light tracking-tight text-white leading-[1.1]">
             Hi, I'm <span className="font-serif italic font-normal text-gradient">{portfolioData.personalInfo.name}</span>
           </h1>
 
           {/* Subtitle / Role */}
-          <h2 className="text-lg sm:text-xl font-normal text-zinc-400">
+          <h2 className="text-lg sm:text-xl lg:text-2xl font-normal text-zinc-400 max-w-xl">
             {portfolioData.personalInfo.title}
           </h2>
 
           {/* Tagline / Pitch */}
-          <p className="text-sm sm:text-base text-zinc-400/90 leading-relaxed font-light">
+          <p className="text-sm sm:text-base text-zinc-400/90 max-w-xl leading-relaxed font-light">
             {portfolioData.personalInfo.tagline}
           </p>
 
           {/* Action Buttons */}
-          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 mt-2">
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4">
             <button
               onClick={onOpenContact}
               className="relative inline-flex items-center gap-2 px-7 py-3 rounded-full text-sm font-semibold text-black bg-white hover:bg-zinc-200 transition-all shadow-[0_0_25px_rgba(255,255,255,0.25)] hover:shadow-[0_0_35px_rgba(255,255,255,0.4)] transform hover:-translate-y-0.5"
@@ -96,22 +86,36 @@ export default function Hero({ onOpenContact, onOpenResume }) {
           </div>
 
         </div>
-      </div>
 
-      {/* Right Side: Full Screen Portrait Image (Desktop Only, covers complete right half) */}
-      <div className="absolute right-0 top-0 bottom-0 w-1/2 h-full hidden lg:block overflow-hidden group">
-        <img 
-          src={portfolioData.personalInfo.profileImage} 
-          alt={portfolioData.personalInfo.name} 
-          className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-[1.02] transition-all duration-[1000ms] ease-out"
-          onError={(e) => {
-            e.target.src = portfolioData.personalInfo.formalImage;
-          }}
-        />
-        {/* Soft edge fade overlay back into background */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black via-transparent to-transparent pointer-events-none" />
-      </div>
+        {/* Right Side: Tall Portrait Image Frame */}
+        <div className="lg:col-span-5 flex justify-center items-center relative group w-full mt-6 lg:mt-0">
+          
+          {/* Subtle Ambient Radial Glow on Hover */}
+          <div className="absolute -inset-4 bg-gradient-to-tr from-zinc-700/20 via-white/5 to-transparent rounded-[32px] blur-2xl opacity-40 group-hover:opacity-90 transition-opacity duration-700 pointer-events-none" />
 
+          {/* Tall Glassmorphic Card Frame */}
+          <div className="relative w-full max-w-[280px] sm:max-w-[320px] aspect-[4/5] rounded-[32px] overflow-hidden border border-white/10 p-2.5 bg-zinc-950/60 backdrop-blur-xl shadow-2xl transition-all duration-500 group-hover:border-white/20 group-hover:shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
+            
+            {/* The Image */}
+            <img 
+              src={portfolioData.personalInfo.profileImage} 
+              alt={portfolioData.personalInfo.name} 
+              className="w-full h-full object-cover rounded-[22px] grayscale hover:grayscale-0 transition-all duration-700 transform group-hover:scale-[1.03]"
+              onError={(e) => {
+                e.target.src = portfolioData.personalInfo.formalImage;
+              }}
+            />
+
+            {/* Status Floating Code Badge */}
+            <div className="absolute bottom-6 right-6 bg-zinc-950/90 border border-white/15 p-3 rounded-full text-emerald-400 shadow-xl z-20 group-hover:scale-105 transition-transform duration-300">
+              <Code2 className="w-4 h-4" />
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
     </section>
   );
 }
