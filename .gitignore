@@ -15,10 +15,14 @@ pids
 lib-cov
 coverage
 *.lcov
+*.pid
+*.seed
+*.pid.lock
 
 # Dependency directories
 node_modules/
 jspm_packages/
+.pnpm-store
 
 # Snowpack dependency directory (https://snowpack.dev/)
 web_modules/
@@ -32,7 +36,12 @@ web_modules/
 # Output directory
 dist/
 dist-ssr/
-*.local
+.output
+.next
+out
+.nuxt
+.svelte-kit/
+.docusaurus
 
 # Editor directories and files
 .vscode/*
@@ -44,3 +53,17 @@ dist-ssr/
 *.njsproj
 *.sln
 *.sw?
+.eslintcache
+.stylelintcache
+.node_repl_history
+*.tgz
+.yarn-integrity
+.env
+.env.*
+!.env.example
+.cache
+.parcel-cache
+.temp
+.vite/
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
