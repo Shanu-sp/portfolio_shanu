@@ -49,6 +49,17 @@ export const portfolioData = {
   ],
   projects: [
     {
+      id: "docmind",
+      title: "DocMind AI",
+      category: "AI & Document Intelligence",
+      period: "2026 – Present",
+      description: "AI-powered document intelligence platform built with React, DRF, and Gemini. Enables document uploads, structured parsing, AI summaries, and conversational chat.",
+      detailedDescription: "An AI-powered document intelligence platform built with React, Django REST Framework, and Google Gemini that enables users to upload PDF, DOCX, and TXT files, extract and analyze document content, generate AI-powered summaries, and interact with documents through a conversational chat interface. Designed with a service-oriented architecture, featuring RESTful APIs, modular backend services, LLM abstraction, secure file processing, and a modern, responsive user experience. Focused on clean architecture, scalable design, and practical AI integration for document understanding and knowledge extraction.",
+      tags: ["React", "Django DRF", "Python", "Google Gemini", "SQLite", "Tailwind CSS"],
+      metrics: "Gemini Chat & DRF Architecture",
+      link: "https://github.com/Shanu-sp"
+    },
+    {
       id: "shoestore",
       title: "Shoestore E-Commerce Platform",
       category: "Full-Stack Web Application",

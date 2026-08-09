@@ -52,7 +52,7 @@ export default function ProjectModal({ project, onClose }) {
               // Architecture & Overview
             </h3>
             <p className="text-sm sm:text-base text-zinc-300 font-light leading-relaxed">
-              {project.description}
+              {project.detailedDescription || project.description}
             </p>
           </div>
 
