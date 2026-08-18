@@ -49,15 +49,28 @@ export const portfolioData = {
   ],
   projects: [
     {
+      id: "wanderly",
+      title: "Wanderly - Travels For You",
+      category: "Frontend Web Application",
+      period: "2026",
+      description: "A responsive travel landing page built with Semantic HTML5, CSS3 Custom Properties, and interactive ES6+ components.",
+      detailedDescription: "A modern, responsive travel landing page designed and built as a technical assignment. Implements all 7 core sections (Header/Nav, Hero, Destinations, Packages, Benefits, CTA Banner, Footer) using a clean vanilla architecture. Features a 2-in-1 destination spotlight & trip planner modal with custom date-range validation, fluid responsive design via CSS clamp(), and custom smooth scroll offsets.",
+      tags: ["HTML5", "CSS3", "JavaScript (ES6+)", "Responsive Design", "Form Validation", "Modal UI"],
+      metrics: "100% Core Requirement Compliance",
+      link: "https://github.com/Shanu-sp/Travel_website_tek",
+      liveLink: "https://wanderly-travels-for-you.vercel.app"
+    },
+    {
       id: "docmind",
-      title: "DocMind AI",
+      title: "DocMind Live",
       category: "AI & Document Intelligence",
       period: "2026 – Present",
-      description: "AI-powered document intelligence platform built with React, DRF, and Gemini. Enables document uploads, structured parsing, AI summaries, and conversational chat.",
-      detailedDescription: "An AI-powered document intelligence platform built with React, Django REST Framework, and Google Gemini that enables users to upload PDF, DOCX, and TXT files, extract and analyze document content, generate AI-powered summaries, and interact with documents through a conversational chat interface. Designed with a service-oriented architecture, featuring RESTful APIs, modular backend services, LLM abstraction, secure file processing, and a modern, responsive user experience. Focused on clean architecture, scalable design, and practical AI integration for document understanding and knowledge extraction.",
-      tags: ["React", "Django DRF", "Python", "Google Gemini", "SQLite", "Tailwind CSS"],
-      metrics: "Gemini Chat & DRF Architecture",
-      link: "https://github.com/Shanu-sp"
+      description: "DocMind Live is a production-ready AI document reader featuring React, Django REST Framework, Google Gemini, Supabase PostgreSQL, and Google OAuth.",
+      detailedDescription: "A live, production-ready AI-powered document intelligence platform built with a React frontend (live on Vercel) and an SSL-secured Django REST Framework backend (hosted on Render). It features Google OAuth sign-in for secure user authentication and uses a Supabase PostgreSQL database connected via Connection Pooler to handle high-concurrency requests. The platform enables users to upload PDF, DOCX, and TXT files, extract and analyze document content, generate AI summaries, and chat with documents via Google Gemini.",
+      tags: ["React", "Django DRF", "Supabase PostgreSQL", "Google Gemini", "Google OAuth", "Vercel & Render"],
+      metrics: "Live Production Platform",
+      link: "https://github.com/Shanu-sp/Docmind-ai-assistant",
+      liveLink: "https://docmind-ai-assistant.vercel.app"
     },
     {
       id: "shoestore",
