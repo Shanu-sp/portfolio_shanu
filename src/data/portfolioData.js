@@ -49,6 +49,30 @@ export const portfolioData = {
   ],
   projects: [
     {
+      id: "califnco-purewater",
+      title: "Califnco PureWater – E-Commerce Ecosystem",
+      category: "E-Commerce & AI Automation",
+      period: "2026",
+      description: "Complete water purifier e-commerce ecosystem featuring a React Native (Expo) mobile app, React/Vite Firebase admin dashboard, Cashfree payments, and Make.com AI Instagram automation.",
+      detailedDescription: "Developed a complete water purifier e-commerce ecosystem consisting of a React Native mobile application, a web-based admin dashboard, and an AI-powered social media automation workflow. Built the mobile application using React Native (Expo) and TypeScript, supporting Customer and Dealer experiences with role-based access, 50+ products, wholesale pricing, bulk ordering, shopping cart, checkout, and order management. Developed a React and Vite-based admin dashboard integrated with Firebase Authentication and Cloud Firestore for dealer approval, order management, and real-time data synchronization. Integrated Cashfree Sandbox for test payments, Cloudinary for product image hosting, and OpenStreetMap with Nominatim for map-based address selection. Engineered a scheduled AI-powered Instagram automation workflow using Make.com and Cloudflare Workers AI to generate product images, captions, and hashtags and automatically publish content to the @califncoaquapure Instagram Business account.",
+      tags: ["React Native", "Expo", "TypeScript", "React", "Vite", "Firebase Authentication", "Cloud Firestore", "Vercel APIs", "Cashfree Sandbox", "Cloudinary", "OpenStreetMap", "Nominatim", "Make.com", "Cloudflare Workers AI", "Instagram Graph API"],
+      metrics: "End-to-End Mobile Commerce & AI Automation Platform",
+      link: "https://github.com/Shanu-sp/califnco-water-purifier",
+      liveLink: "https://admin-sigma-six-8ohujn3yn2.vercel.app"
+    },
+    {
+      id: "docmind",
+      title: "DocMind – Advanced RAG-Powered Document Intelligence Platform",
+      category: "AI & Document Intelligence",
+      period: "2026 – Present",
+      description: "AI-powered document intelligence platform with a Retrieval-Augmented Generation (RAG) architecture using React, Django REST Framework, Supabase PostgreSQL (pgvector + HNSW), and Google Gemini.",
+      detailedDescription: "DocMind is an AI-powered document intelligence platform enhanced with an advanced Retrieval-Augmented Generation (RAG) architecture. Built using React and Django REST Framework, the platform enables users to upload PDF, DOCX, and TXT documents, extract and process content, generate AI summaries, and interact with documents through context-aware AI conversations. Implemented a RAG pipeline featuring recursive semantic text chunking with page-level provenance, 768-dimensional embedding generation via Google Gemini (gemini-embedding-001), vector indexing in Supabase PostgreSQL using pgvector with HNSW cosine similarity indexing, conversational query condensation, and context-grounded response generation with source citations via Google Gemini. The platform uses Supabase PostgreSQL for persistent data storage and Google OAuth for authentication, with the frontend and backend deployed through Vercel and Render.",
+      tags: ["React", "Django REST Framework", "Python", "Supabase PostgreSQL", "pgvector", "HNSW Index", "Retrieval-Augmented Generation (RAG)", "Vector Embeddings", "Semantic Search", "Google Gemini", "Google OAuth", "Vercel", "Render"],
+      metrics: "Advanced Retrieval-Augmented Generation Architecture",
+      link: "https://github.com/Shanu-sp/Docmind-ai-assistant",
+      liveLink: "https://docmind-ai-assistant.vercel.app"
+    },
+    {
       id: "wanderly",
       title: "Wanderly - Travels For You",
       category: "Frontend Web Application",
@@ -59,18 +83,6 @@ export const portfolioData = {
       metrics: "100% Core Requirement Compliance",
       link: "https://github.com/Shanu-sp/Travel_website_tek",
       liveLink: "https://wanderly-travels-for-you.vercel.app"
-    },
-    {
-      id: "docmind",
-      title: "DocMind Live",
-      category: "AI & Document Intelligence",
-      period: "2026 – Present",
-      description: "DocMind Live is a production-ready AI document reader featuring React, Django REST Framework, Google Gemini, Supabase PostgreSQL, and Google OAuth.",
-      detailedDescription: "A live, production-ready AI-powered document intelligence platform built with a React frontend (live on Vercel) and an SSL-secured Django REST Framework backend (hosted on Render). It features Google OAuth sign-in for secure user authentication and uses a Supabase PostgreSQL database connected via Connection Pooler to handle high-concurrency requests. The platform enables users to upload PDF, DOCX, and TXT files, extract and analyze document content, generate AI summaries, and chat with documents via Google Gemini.",
-      tags: ["React", "Django DRF", "Supabase PostgreSQL", "Google Gemini", "Google OAuth", "Vercel & Render"],
-      metrics: "Live Production Platform",
-      link: "https://github.com/Shanu-sp/Docmind-ai-assistant",
-      liveLink: "https://docmind-ai-assistant.vercel.app"
     },
     {
       id: "shoestore",
