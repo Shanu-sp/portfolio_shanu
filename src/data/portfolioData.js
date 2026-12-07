@@ -21,10 +21,24 @@ export const portfolioData = {
   },
   experience: [
     {
+      company: "Aditi LLC",
+      role: "Software Developer",
+      type: "Aditi Bizsols Platform",
+      period: "08/2026 – Present",
+      location: "Columbia, Maryland, USA",
+      bullets: [
+        "Contributed to the development and enhancement of the Aditi Bizsols platform, implementing new features and improving existing functionalities.",
+        "Developed and integrated REST APIs and external third-party services to extend platform capabilities and enable seamless system communication.",
+        "Built and enhanced application modules, business workflows, and reusable components to support evolving business requirements.",
+        "Implemented frontend and backend enhancements, ensuring reliable integration between application components and backend services.",
+        "Analysed requirements, debugged issues, and delivered feature improvements focused on application functionality, maintainability, and performance."
+      ]
+    },
+    {
       company: "Bheemverse Innovation Pvt. Ltd.",
       role: "Junior Full Stack Developer",
       type: "AI-Assisted Web Solutions Startup",
-      period: "06/2026 – Present",
+      period: "06/2026 – 08/2026",
       location: "Kochi, Kerala",
       bullets: [
         "Contributing to the development and enhancement of web application modules across HR, Project Management, and Sales features.",
