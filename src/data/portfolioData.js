@@ -83,6 +83,17 @@ export const portfolioData = {
       liveLink: "https://docmind-ai-assistant.vercel.app"
     },
     {
+      id: "shoestore",
+      title: "Shoestore E-Commerce Platform",
+      category: "Full-Stack Web Application",
+      period: "2025 – 2026",
+      description: "Full-stack branded footwear e-commerce platform built with modular Django MVT, atomic order checkout, email OTP auth, and a Light/Dark UI.",
+      detailedDescription: "Full-stack branded footwear e-commerce platform built with modular Django MVT architecture, featuring a service-layer session cart with size/stock validation, atomic order checkout (select_for_update), dynamic offers & promo coupons, hardened email OTP auth, customized Django Admin, and a Light/Dark theme engine with progressive async catalog loading.",
+      tags: ["Python", "Django", "SQLite", "HTML5 / CSS3", "JavaScript (ES6 + Fetch)", "Bootstrap 5", "django-allauth"],
+      metrics: "Modular Django MVT, Atomic Checkout & Light/Dark UI",
+      link: "https://github.com/Shanu-sp"
+    },
+    {
       id: "wanderly",
       title: "Wanderly - Travels For You",
       category: "Frontend Web Application",
@@ -93,17 +104,6 @@ export const portfolioData = {
       metrics: "100% Core Requirement Compliance",
       link: "https://github.com/Shanu-sp/Travel_website_tek",
       liveLink: "https://wanderly-travels-for-you.vercel.app"
-    },
-    {
-      id: "shoestore",
-      title: "Shoestore E-Commerce Platform",
-      category: "Full-Stack Web Application",
-      period: "2025 – 2026",
-      description: "Full-stack branded footwear e-commerce platform built with modular Django MVT, atomic order checkout, email OTP auth, and a Light/Dark UI.",
-      detailedDescription: "Full-stack branded footwear e-commerce platform built with modular Django MVT architecture, featuring a service-layer session cart with size/stock validation, atomic order checkout (select_for_update), dynamic offers & promo coupons, hardened email OTP auth, customized Django Admin, and a Light/Dark theme engine with progressive async catalog loading.",
-      tags: ["Python", "Django", "SQLite", "HTML5 / CSS3", "JavaScript (ES6 + Fetch)", "Bootstrap 5", "django-allauth"],
-      metrics: "Modular Django MVT, Atomic Checkout & Light/Dark UI",
-      link: "https://github.com/Shanu-sp"
     },
     {
       id: "personal-portfolio",
