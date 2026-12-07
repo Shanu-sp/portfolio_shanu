@@ -58,7 +58,17 @@ export const portfolioData = {
       tags: ["React Native", "Expo", "TypeScript", "React", "Vite", "Firebase Authentication", "Cloud Firestore", "Vercel APIs", "Cashfree Sandbox", "Cloudinary", "OpenStreetMap", "Nominatim", "Make.com", "Cloudflare Workers AI", "Instagram Graph API"],
       metrics: "End-to-End Mobile Commerce & AI Automation Platform",
       link: "https://github.com/Shanu-sp/califnco-water-purifier",
-      liveLink: "https://admin-sigma-six-8ohujn3yn2.vercel.app"
+      liveLink: "https://admin-sigma-six-8ohujn3yn2.vercel.app",
+      additionalLinks: [
+        {
+          label: "Android APK",
+          url: "https://drive.google.com/file/d/1abxD__4Po8sJbXn5nqYnDDbRlaMDFiVO/view?usp=drivesdk"
+        },
+        {
+          label: "Instagram",
+          url: "https://www.instagram.com/califncoaquapure/"
+        }
+      ]
     },
     {
       id: "docmind",
@@ -88,10 +98,11 @@ export const portfolioData = {
       id: "shoestore",
       title: "Shoestore E-Commerce Platform",
       category: "Full-Stack Web Application",
-      period: "2025",
-      description: "Full-stack e-commerce app built with Django and MySQL, featuring session-based cart management, database-driven product catalogs, and secure authentication.",
-      tags: ["Python", "Django", "MySQL", "JavaScript", "Bootstrap", "REST API"],
-      metrics: "Session Cart & Dynamic Auth",
+      period: "2025 – 2026",
+      description: "Full-stack branded footwear e-commerce platform built with modular Django MVT, atomic order checkout, email OTP auth, and a Light/Dark UI.",
+      detailedDescription: "Full-stack branded footwear e-commerce platform built with modular Django MVT architecture, featuring a service-layer session cart with size/stock validation, atomic order checkout (select_for_update), dynamic offers & promo coupons, hardened email OTP auth, customized Django Admin, and a Light/Dark theme engine with progressive async catalog loading.",
+      tags: ["Python", "Django", "SQLite", "HTML5 / CSS3", "JavaScript (ES6 + Fetch)", "Bootstrap 5", "django-allauth"],
+      metrics: "Modular Django MVT, Atomic Checkout & Light/Dark UI",
       link: "https://github.com/Shanu-sp"
     },
     {

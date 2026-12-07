@@ -99,6 +99,19 @@ export default function ProjectModal({ project, onClose }) {
               </a>
             )}
 
+            {project.additionalLinks?.map((item) => (
+              <a
+                key={item.label}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-5 py-2 rounded-full text-xs font-semibold transition-all shadow-md bg-zinc-900 border border-white/10 text-zinc-300 hover:text-white hover:border-white/20 hover:bg-zinc-800/50"
+              >
+                {item.label}
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            ))}
+
             {project.liveLink && (
               <a
                 href={project.liveLink}
