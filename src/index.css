@@ -106,6 +106,18 @@ body {
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.75) 8%, #000000 14%, #000000 84%, rgba(0, 0, 0, 0.5) 93%, transparent 100%);
 }
 
+.code-plane-left {
+  transform: perspective(580px) rotateY(42deg) rotateX(3deg);
+  transform-style: preserve-3d;
+  transform-origin: center center;
+}
+
+.code-plane-right {
+  transform: perspective(580px) rotateY(-42deg) rotateX(3deg);
+  transform-style: preserve-3d;
+  transform-origin: center center;
+}
+
 @keyframes code-float-left {
   0%, 100% {
     transform: translate3d(0px, 0px, 0px);

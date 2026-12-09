@@ -88,7 +88,42 @@ function useReducedMotion() {
   return reduced;
 }
 
-function useLiveCodeTyper(snippets, initialDelayMs = 0) {
+function useHeroScrollOpacity() {
+  const [opacity, setOpacity] = useState(1);
+
+  useEffect(() => {
+    let rafId = null;
+
+    const update = () => {
+      rafId = null;
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const fadeStart = 40;
+      const fadeDistance = Math.max(320, window.innerHeight * 0.55);
+      const next = Math.max(0, Math.min(1, 1 - Math.max(0, scrollY - fadeStart) / fadeDistance));
+      setOpacity(next);
+    };
+
+    const onScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(update);
+      }
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
+
+  return opacity;
+}
+
+function useLiveCodeTyper(snippets, initialDelayMs = 0, paused = false) {
   const reducedMotion = useReducedMotion();
   const hasStartedRef = useRef(false);
   const [state, setState] = useState({
@@ -102,6 +137,8 @@ function useLiveCodeTyper(snippets, initialDelayMs = 0) {
   });
 
   useEffect(() => {
+    if (paused) return undefined;
+
     if (reducedMotion) {
       const firstSnippet = snippets[0];
       const lastIdx = firstSnippet.lines.length - 1;
@@ -218,7 +255,7 @@ function useLiveCodeTyper(snippets, initialDelayMs = 0) {
       cancelled = true;
       window.clearTimeout(timerId);
     };
-  }, [snippets, state, initialDelayMs, reducedMotion]);
+  }, [snippets, state, initialDelayMs, reducedMotion, paused]);
 
   return { ...state, reducedMotion };
 }
@@ -257,9 +294,10 @@ function EditorPointer({ lineOffsetPx, charOffsetPx, color, active }) {
   );
 }
 
-function CodeStreamRail({ side, snippets, initialDelayMs }) {
+function CodeStreamRail({ side, snippets, initialDelayMs, scrollOpacity }) {
+  const paused = scrollOpacity <= 0.02;
   const { snippetIdx, lineIdx, charIdx, isTyping, isFading, ghostActive, reducedMotion } =
-    useLiveCodeTyper(snippets, initialDelayMs);
+    useLiveCodeTyper(snippets, initialDelayMs, paused);
 
   const snippet = snippets[snippetIdx];
   const accent = ACCENT_STYLES[snippet.accent] || ACCENT_STYLES.sky;
@@ -295,12 +333,20 @@ function CodeStreamRail({ side, snippets, initialDelayMs }) {
       aria-hidden="true"
       className={`fixed top-0 bottom-0 ${
         isLeft ? 'left-0 code-rail-left code-mask-horizontal-left' : 'right-0 code-rail-right code-mask-horizontal-right'
-      } hidden xl:block pointer-events-none select-none overflow-hidden z-0`}
+      } hidden xl:block pointer-events-none select-none overflow-hidden z-0 transition-opacity duration-300 ease-out`}
+      style={{ opacity: scrollOpacity }}
     >
-      <div className="w-full h-full code-mask-vertical flex items-start justify-center pt-24 2xl:pt-28 px-2 xl:px-4 2xl:px-8">
+      <div
+        className="w-full h-full code-mask-vertical flex items-start justify-center pt-24 2xl:pt-28 px-2 xl:px-4 2xl:px-8 transition-transform duration-300 ease-out"
+        style={{
+          transform: `translate3d(0, -${(1 - scrollOpacity) * 16}px, 0)`,
+        }}
+      >
         <div className={`w-full max-w-[340px] ${isLeft ? 'animate-code-float-left' : 'animate-code-float-right'}`}>
           <div
-            className={`relative w-full h-[420px] font-code text-[10px] xl:text-[10.5px] 2xl:text-[12px] leading-[21px] tracking-tight transition-opacity duration-500 ${
+            className={`${
+              isLeft ? 'code-plane-left' : 'code-plane-right'
+            } relative w-full h-[420px] font-code text-[10px] xl:text-[10.5px] 2xl:text-[12px] leading-[21px] tracking-tight transition-opacity duration-500 ${
               isFading ? 'opacity-0' : 'opacity-100'
             }`}
           >
@@ -376,10 +422,22 @@ function CodeStreamRail({ side, snippets, initialDelayMs }) {
 }
 
 export default function AmbientCodeGutter() {
+  const scrollOpacity = useHeroScrollOpacity();
+
   return (
     <>
-      <CodeStreamRail side="left" snippets={LEFT_CODE_SNIPPETS} initialDelayMs={0} />
-      <CodeStreamRail side="right" snippets={RIGHT_CODE_SNIPPETS} initialDelayMs={350} />
+      <CodeStreamRail
+        side="left"
+        snippets={LEFT_CODE_SNIPPETS}
+        initialDelayMs={0}
+        scrollOpacity={scrollOpacity}
+      />
+      <CodeStreamRail
+        side="right"
+        snippets={RIGHT_CODE_SNIPPETS}
+        initialDelayMs={350}
+        scrollOpacity={scrollOpacity}
+      />
     </>
   );
 }
