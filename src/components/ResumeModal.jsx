@@ -47,7 +47,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                 <span>Verified Experience Snapshot</span>
               </div>
               <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed font-light">
-                Full Stack Developer with hands-on experience in Python, Django, FastAPI, React.js, PostgreSQL, and REST APIs at Aditi LLC and Bheemverse Innovation Pvt. Ltd.
+                Full Stack Developer with hands-on experience in Python, Django, FastAPI, React.js, PostgreSQL, and REST APIs.
               </p>
             </div>
 
