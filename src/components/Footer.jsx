@@ -16,7 +16,7 @@ export default function Footer({ onOpenContact, onOpenResume }) {
   };
 
   return (
-    <footer className="relative border-t border-white/10 bg-zinc-950/80 backdrop-blur-md py-16 px-4 mt-28 overflow-hidden">
+    <footer className="relative z-10 border-t border-white/10 bg-zinc-950/80 backdrop-blur-md py-16 px-4 mt-28 overflow-hidden">
       
       {/* Background ambient radial glow */}
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[500px] h-[250px] bg-gradient-to-t from-zinc-800/20 via-zinc-900/5 to-transparent rounded-full blur-[80px] pointer-events-none" />

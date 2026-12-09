@@ -79,3 +79,86 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #3f3f46;
 }
+
+/* Ambient Borderless 45-Degree Side Coding Rails */
+.font-code {
+  font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-ligatures: contextual;
+}
+
+.code-rail-left,
+.code-rail-right {
+  width: calc((100vw - 58rem) / 2);
+}
+
+.code-mask-horizontal-left {
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.85) 8%, #000000 16%, #000000 74%, transparent 98%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.85) 8%, #000000 16%, #000000 74%, transparent 98%);
+}
+
+.code-mask-horizontal-right {
+  mask-image: linear-gradient(to left, transparent 0%, rgba(0, 0, 0, 0.85) 8%, #000000 16%, #000000 74%, transparent 98%);
+  -webkit-mask-image: linear-gradient(to left, transparent 0%, rgba(0, 0, 0, 0.85) 8%, #000000 16%, #000000 74%, transparent 98%);
+}
+
+.code-mask-vertical {
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 10%, #000000 22%, #000000 78%, rgba(0, 0, 0, 0.5) 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 10%, #000000 22%, #000000 78%, rgba(0, 0, 0, 0.5) 90%, transparent 100%);
+}
+
+.code-plane-left {
+  transform: perspective(1050px) rotateY(16deg) rotateX(6deg) rotateZ(-45deg);
+  transform-style: preserve-3d;
+}
+
+.code-plane-right {
+  transform: perspective(1050px) rotateY(-16deg) rotateX(6deg) rotateZ(45deg);
+  transform-style: preserve-3d;
+}
+
+@keyframes code-float-left {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px);
+  }
+  50% {
+    transform: translate3d(-4px, -10px, 0px);
+  }
+}
+
+@keyframes code-float-right {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px);
+  }
+  50% {
+    transform: translate3d(4px, 10px, 0px);
+  }
+}
+
+@keyframes caret-blink {
+  0%, 48%, 100% {
+    opacity: 1;
+  }
+  50%, 92% {
+    opacity: 0.15;
+  }
+}
+
+.animate-code-float-left {
+  animation: code-float-left 9s ease-in-out infinite;
+}
+
+.animate-code-float-right {
+  animation: code-float-right 10.5s ease-in-out infinite;
+}
+
+.animate-caret-blink {
+  animation: caret-blink 1.05s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-code-float-left,
+  .animate-code-float-right,
+  .animate-caret-blink {
+    animation: none;
+  }
+}

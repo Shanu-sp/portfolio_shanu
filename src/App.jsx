@@ -10,6 +10,7 @@ import ProjectModal from './components/ProjectModal';
 import ResumeModal from './components/ResumeModal';
 import ContactModal from './components/ContactModal';
 import Footer from './components/Footer';
+import AmbientCodeGutter from './components/AmbientCodeGutter';
 
 export default function App() {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -18,6 +19,9 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-black text-white font-sans selection:bg-white selection:text-black relative">
+      {/* Borderless 45-degree Side Coding Animation */}
+      <AmbientCodeGutter />
+
       {/* Dynamic Navbar */}
       <Navbar 
         onOpenContact={() => setContactOpen(true)}
@@ -25,7 +29,7 @@ export default function App() {
       />
 
       {/* Main Sections */}
-      <main>
+      <main className="relative z-10">
         <Hero 
           onOpenContact={() => setContactOpen(true)}
           onOpenResume={() => setResumeOpen(true)}
