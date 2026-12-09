@@ -32,7 +32,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                   Curriculum <span className="font-serif italic text-gradient">Vitae</span>
                 </h2>
                 <p className="text-xs text-zinc-400 font-mono">
-                  {portfolioData.personalInfo.name} • 2026 Edition
+                  {portfolioData.personalInfo.name} • 2027 Edition
                 </p>
               </div>
             </div>
@@ -47,7 +47,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                 <span>Verified Experience Snapshot</span>
               </div>
               <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed font-light">
-                Full Stack Developer with hands-on experience in Django, FastAPI, React.js, PostgreSQL, and modern web application development at Bheemverse Innovation Pvt. Ltd.
+                Full Stack Developer with hands-on experience in Python, Django, FastAPI, React.js, PostgreSQL, and REST APIs at Aditi LLC and Bheemverse Innovation Pvt. Ltd.
               </p>
             </div>
 
@@ -55,8 +55,8 @@ export default function ResumeModal({ isOpen, onClose }) {
             <div className="w-full h-80 rounded-xl border border-white/10 overflow-hidden bg-zinc-950 flex flex-col items-center justify-center gap-4 p-6 text-center shrink-0">
               <FileText className="w-12 h-12 text-zinc-600 animate-pulse" />
               <div className="flex flex-col gap-1 max-w-sm">
-                <span className="text-sm font-medium text-white">SHANU_P_EX_RESUME_2026.pdf</span>
-                <span className="text-xs text-zinc-500 font-mono">Official PDF Document • 98 KB</span>
+                <span className="text-sm font-medium text-white">SHANU_P_Resume_2027.pdf</span>
+                <span className="text-xs text-zinc-500 font-mono">Official PDF Document • 123 KB</span>
               </div>
               <a
                 href={portfolioData.personalInfo.resumeUrl}
@@ -85,7 +85,7 @@ export default function ResumeModal({ isOpen, onClose }) {
               </button>
               <a
                 href={portfolioData.personalInfo.resumeUrl}
-                download="SHANU_P_EX_RESUME_2026.pdf"
+                download="SHANU_P_Resume_2027.pdf"
                 className="flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-semibold text-black bg-white hover:bg-zinc-200 transition-all shadow-[0_0_20px_rgba(255,255,255,0.2)]"
               >
                 <Download className="w-4 h-4" />
