@@ -102,18 +102,8 @@ body {
 }
 
 .code-mask-vertical {
-  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 10%, #000000 22%, #000000 78%, rgba(0, 0, 0, 0.5) 90%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 10%, #000000 22%, #000000 78%, rgba(0, 0, 0, 0.5) 90%, transparent 100%);
-}
-
-.code-plane-left {
-  transform: perspective(1050px) rotateY(16deg) rotateX(6deg) rotateZ(-45deg);
-  transform-style: preserve-3d;
-}
-
-.code-plane-right {
-  transform: perspective(1050px) rotateY(-16deg) rotateX(6deg) rotateZ(45deg);
-  transform-style: preserve-3d;
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.75) 8%, #000000 14%, #000000 84%, rgba(0, 0, 0, 0.5) 93%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.75) 8%, #000000 14%, #000000 84%, rgba(0, 0, 0, 0.5) 93%, transparent 100%);
 }
 
 @keyframes code-float-left {
@@ -121,7 +111,7 @@ body {
     transform: translate3d(0px, 0px, 0px);
   }
   50% {
-    transform: translate3d(-4px, -10px, 0px);
+    transform: translate3d(0px, -6px, 0px);
   }
 }
 
@@ -130,7 +120,7 @@ body {
     transform: translate3d(0px, 0px, 0px);
   }
   50% {
-    transform: translate3d(4px, 10px, 0px);
+    transform: translate3d(0px, 6px, 0px);
   }
 }
 

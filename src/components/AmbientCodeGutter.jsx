@@ -6,7 +6,7 @@ import {
 } from '../data/codeSnippets';
 
 const LINE_HEIGHT_PX = 21;
-const ANCHOR_LINE = 6;
+const ANCHOR_LINE = 13;
 
 const ACCENT_STYLES = {
   sky: {
@@ -297,12 +297,10 @@ function CodeStreamRail({ side, snippets, initialDelayMs }) {
         isLeft ? 'left-0 code-rail-left code-mask-horizontal-left' : 'right-0 code-rail-right code-mask-horizontal-right'
       } hidden xl:block pointer-events-none select-none overflow-hidden z-0`}
     >
-      <div className="w-full h-full code-mask-vertical flex items-center justify-center">
-        <div className={isLeft ? 'animate-code-float-left' : 'animate-code-float-right'}>
+      <div className="w-full h-full code-mask-vertical flex items-start justify-center pt-24 2xl:pt-28 px-2 xl:px-4 2xl:px-8">
+        <div className={`w-full max-w-[340px] ${isLeft ? 'animate-code-float-left' : 'animate-code-float-right'}`}>
           <div
-            className={`${
-              isLeft ? 'code-plane-left' : 'code-plane-right'
-            } relative w-[275px] 2xl:w-[335px] h-[280px] font-code text-[10.5px] 2xl:text-[11.5px] leading-[21px] tracking-tight transition-opacity duration-500 ${
+            className={`relative w-full h-[420px] font-code text-[10px] xl:text-[10.5px] 2xl:text-[12px] leading-[21px] tracking-tight transition-opacity duration-500 ${
               isFading ? 'opacity-0' : 'opacity-100'
             }`}
           >
