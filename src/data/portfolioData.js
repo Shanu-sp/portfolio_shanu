@@ -50,12 +50,12 @@ export const portfolioData = {
     },
     {
       company: "IPCS Global",
-      role: "Advanced Python Full Stack Development – Technical Training",
-      type: "Professional Technical Training",
+      role: "Python Full Stack Trainee",
+      type: "Advanced Python Full Stack Development Training",
       period: "6 Months (2024 – 2025)",
       location: "Perinthalmanna, Kerala",
       bullets: [
-        "Completed structured training in Python full-stack development, covering frontend and backend development.",
+        "Completed 6 months of structured training in Advanced Python Full Stack Development, covering frontend and backend development.",
         "Gained practical knowledge of Python, Object-Oriented Programming, Django, React.js, and database integration.",
         "Developed hands-on experience building web application features and integrating frontend interfaces with backend services.",
         "Practised REST API development, application architecture, debugging, and full-stack development workflows."
