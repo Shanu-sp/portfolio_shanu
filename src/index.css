@@ -80,87 +80,54 @@ body {
   background: #3f3f46;
 }
 
-/* Ambient Borderless 45-Degree Side Coding Rails */
-.font-code {
-  font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-variant-ligatures: contextual;
-}
-
-.code-rail-left,
-.code-rail-right {
-  width: calc((100vw - 58rem) / 2);
-}
-
-.code-mask-horizontal-left {
-  mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.85) 8%, #000000 16%, #000000 74%, transparent 98%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.85) 8%, #000000 16%, #000000 74%, transparent 98%);
-}
-
-.code-mask-horizontal-right {
-  mask-image: linear-gradient(to left, transparent 0%, rgba(0, 0, 0, 0.85) 8%, #000000 16%, #000000 74%, transparent 98%);
-  -webkit-mask-image: linear-gradient(to left, transparent 0%, rgba(0, 0, 0, 0.85) 8%, #000000 16%, #000000 74%, transparent 98%);
-}
-
-.code-mask-vertical {
-  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.75) 8%, #000000 14%, #000000 84%, rgba(0, 0, 0, 0.5) 93%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.75) 8%, #000000 14%, #000000 84%, rgba(0, 0, 0, 0.5) 93%, transparent 100%);
-}
-
-.code-plane-left {
-  transform: perspective(580px) rotateY(42deg) rotateX(3deg);
-  transform-style: preserve-3d;
-  transform-origin: center center;
-}
-
-.code-plane-right {
-  transform: perspective(580px) rotateY(-42deg) rotateX(3deg);
-  transform-style: preserve-3d;
-  transform-origin: center center;
-}
-
-@keyframes code-float-left {
-  0%, 100% {
-    transform: translate3d(0px, 0px, 0px);
+/* Hero Obsidian Atmosphere Motion */
+@keyframes hero-bloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.985);
   }
-  50% {
-    transform: translate3d(0px, -6px, 0px);
-  }
-}
-
-@keyframes code-float-right {
-  0%, 100% {
-    transform: translate3d(0px, 0px, 0px);
-  }
-  50% {
-    transform: translate3d(0px, 6px, 0px);
-  }
-}
-
-@keyframes caret-blink {
-  0%, 48%, 100% {
+  100% {
     opacity: 1;
-  }
-  50%, 92% {
-    opacity: 0.15;
+    transform: scale(1);
   }
 }
 
-.animate-code-float-left {
-  animation: code-float-left 9s ease-in-out infinite;
+@keyframes telemetry-float {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px);
+  }
+  50% {
+    transform: translate3d(0px, -8px, 0px);
+  }
 }
 
-.animate-code-float-right {
-  animation: code-float-right 10.5s ease-in-out infinite;
+@keyframes telemetry-float-alt {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px);
+  }
+  50% {
+    transform: translate3d(0px, 8px, 0px);
+  }
 }
 
-.animate-caret-blink {
-  animation: caret-blink 1.05s ease-in-out infinite;
+.animate-hero-bloom {
+  animation: hero-bloom 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-telemetry-float {
+  animation: telemetry-float 7.5s ease-in-out infinite;
+}
+
+.animate-telemetry-float-alt {
+  animation: telemetry-float-alt 8.5s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-code-float-left,
-  .animate-code-float-right,
-  .animate-caret-blink {
+  .animate-hero-bloom,
+  .animate-telemetry-float,
+  .animate-telemetry-float-alt {
     animation: none;
+    opacity: 1;
+    transform: none;
   }
 }

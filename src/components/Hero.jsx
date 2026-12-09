@@ -1,12 +1,15 @@
 import React, { useState } from 'react';
 import { portfolioData } from '../data/portfolioData';
 import { Github, Linkedin, Mail, ArrowUpRight, Sparkles, MapPin, Code2 } from 'lucide-react';
+import HeroAtmosphere from './HeroAtmosphere';
 
 export default function Hero({ onOpenContact, onOpenResume }) {
   const [isClicked, setIsClicked] = useState(false);
 
   return (
     <section id="hero" className="min-h-screen pt-28 pb-16 flex flex-col justify-center items-center relative overflow-hidden px-4">
+      <HeroAtmosphere />
+
       {/* Background ambient lighting */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-gradient-to-tr from-zinc-800/30 via-white/5 to-transparent rounded-full blur-[120px] pointer-events-none" />
 

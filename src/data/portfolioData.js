@@ -1,6 +1,6 @@
 export const portfolioData = {
   personalInfo: {
-    name: "Shanu P",
+    name: "Shanu SP",
     title: "Software Developer | Full Stack Web Developer",
     tagline: "Building high-performance, modular web applications with precision and clean code.",
     location: "Kerala | Bangalore | Chennai | Hyderabad | Coimbatore | Pune | Mumbai",

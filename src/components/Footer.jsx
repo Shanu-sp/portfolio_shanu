@@ -101,7 +101,7 @@ export default function Footer({ onOpenContact, onOpenResume }) {
         {/* Bottom Copyright & Tech Info Row */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-8 border-t border-white/5 text-xs text-zinc-500 font-mono w-full">
           <div className="flex flex-col items-center sm:items-start gap-1 text-center sm:text-left">
-            <p>© {new Date().getFullYear()} Shanu P. All Rights Reserved.</p>
+            <p>© {new Date().getFullYear()} Shanu SP. All Rights Reserved.</p>
             <p className="text-[10px] text-zinc-600 flex items-center gap-1.5 justify-center sm:justify-start">
               Engineered with React, Tailwind & Vite 
               <Heart className="w-3 h-3 text-zinc-600 fill-zinc-600/30" />

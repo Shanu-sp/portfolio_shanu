@@ -88,7 +88,7 @@ export default function ContactModal({ isOpen, onClose }) {
                   Initiate <span className="font-serif italic text-gradient">Conversation</span>
                 </h2>
                 <p className="text-xs text-zinc-400 font-mono">
-                  Direct connection line to Shanu P
+                  Direct connection line to Shanu SP
                 </p>
               </div>
             </div>
