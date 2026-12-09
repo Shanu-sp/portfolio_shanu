@@ -5,8 +5,8 @@ const LINK_DISTANCE = 135;
 const CURSOR_RADIUS = 220;
 
 const LEFT_TELEMETRY = [
-  { label: '01 // PYTHON · FASTAPI', top: '26%', dot: true },
-  { label: 'RAG · PGVECTOR', top: '66%', dot: false },
+  { label: '01 // PYTHON · DJANGO', top: '26%', dot: true },
+  { label: 'AGENTIC AI · WORKFLOWS', top: '66%', dot: false },
 ];
 
 const RIGHT_TELEMETRY = [
