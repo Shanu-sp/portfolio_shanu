@@ -36,9 +36,9 @@ export default function Hero({ onOpenContact, onOpenResume }) {
         </div>
 
         {/* Status Pill */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900/80 border border-white/10 text-xs font-mono text-zinc-300 mb-6">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-          <MapPin className="w-3.5 h-3.5 text-zinc-400" />
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-2xl sm:rounded-full bg-zinc-900/80 border border-white/10 text-xs font-mono text-zinc-300 mb-6 max-w-full">
+          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping shrink-0"></span>
+          <MapPin className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
           <span>{portfolioData.personalInfo.location}</span>
         </div>
 

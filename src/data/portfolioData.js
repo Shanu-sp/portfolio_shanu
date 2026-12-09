@@ -3,7 +3,7 @@ export const portfolioData = {
     name: "Shanu P",
     title: "Software Developer | Full Stack Web Developer",
     tagline: "Building high-performance, modular web applications with precision and clean code.",
-    location: "Kerala | Bengaluru",
+    location: "Kerala | Bengaluru | Chennai | Hyderabad | Coimbatore | Pune | Mumbai",
     email: "shanualr20@gmail.com",
     phone: "+91 9567711612",
     github: "https://github.com/Shanu-sp",
